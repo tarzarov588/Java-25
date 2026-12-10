@@ -1,0 +1,3 @@
+# Configuração SDKMAN para este projeto
+# Use: sdk env
+java=25-tem

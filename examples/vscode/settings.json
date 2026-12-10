@@ -1,0 +1,11 @@
+{
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-25",
+      "path": "/caminho/para/seu/jdk-25",
+      "default": true
+    }
+  ],
+  "java.jdt.ls.java.home": "/caminho/para/seu/jdk-25",
+  "java.compile.nullAnalysis.mode": "automatic"
+}

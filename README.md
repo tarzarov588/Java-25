@@ -11,8 +11,10 @@ Java 25 foi lançado em 16 de setembro de 2025 como a versão LTS atual.
 - Configuração recomendada para **Android Studio**
 - Configuração para **IntelliJ IDEA**
 - Exemplos de `build.gradle` / `build.gradle.kts` com Toolchain Java 25
+- Exemplo Maven (`pom.xml`)
 - Configurações para VS Code
 - Dicas de instalação do JDK 25
+- `.sdkmanrc` e `.gitignore`
 
 ---
 
@@ -33,6 +35,12 @@ Java 25 foi lançado em 16 de setembro de 2025 como a versão LTS atual.
 sdk install java 25-tem
 sdk default java 25-tem
 java -version
+```
+
+Ou use o `.sdkmanrc` deste repositório:
+
+```bash
+sdk env
 ```
 
 ---
@@ -92,6 +100,8 @@ java {
 
 > **Nota importante**: O runtime do Android ainda tem limitações (desugaring). Para a maioria dos apps, `VERSION_17` continua sendo o mais seguro no `targetCompatibility`. Use `VERSION_25` principalmente quando você controla o ambiente (bibliotecas, ferramentas, servidores, etc.).
 
+Veja o exemplo completo em `examples/android/`.
+
 ---
 
 ## 3. IntelliJ IDEA
@@ -109,7 +119,7 @@ java {
 
 ## 4. VS Code
 
-Crie ou edite `.vscode/settings.json`:
+Use o arquivo de exemplo em `examples/vscode/settings.json` ou crie/edite `.vscode/settings.json`:
 
 ```json
 {
@@ -126,13 +136,29 @@ Crie ou edite `.vscode/settings.json`:
 
 ---
 
-## 5. Arquivos de exemplo neste repositório
+## 5. Maven
 
-| Arquivo | Descrição |
+Exemplo completo em `examples/maven/pom.xml`:
+
+```xml
+<properties>
+    <maven.compiler.release>25</maven.compiler.release>
+</properties>
+```
+
+---
+
+## 6. Arquivos deste repositório
+
+| Caminho | Descrição |
 |---------|-----------|
-| `examples/plain-java/build.gradle.kts` | Projeto Java puro com toolchain 25 |
-| `examples/android/app/build.gradle.kts` | Exemplo de módulo Android |
-| `.sdkmanrc` | Configuração para SDKMAN |
+| `examples/plain-java/` | Projeto Java puro (Gradle + toolchain 25 + Main.java) |
+| `examples/android/` | Estrutura completa de projeto Android com Java 25 |
+| `examples/maven/pom.xml` | Projeto Maven configurado para Java 25 |
+| `examples/vscode/settings.json` | Configuração VS Code |
+| `.sdkmanrc` | Define `java=25-tem` para SDKMAN |
+| `.gitignore` | Padrão Java / Gradle / Android |
+| `LICENSE` | MIT |
 
 ---
 
